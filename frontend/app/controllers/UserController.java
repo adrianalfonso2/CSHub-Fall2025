@@ -358,6 +358,8 @@ public class UserController extends Controller {
                 ObjectNode jsonData = Json.newObject();
                 jsonData.put("email", email);
                 jsonData.put("password", password);
+                String mood = loginForm.field("mood").value();
+                jsonData.put("mood", mood != null ? mood : "neutral");
 
                 // POST Service JSON data
                 JsonNode response = RESTfulCalls.postAPI(RESTfulCalls.getBackendAPIUrl(config,

@@ -512,6 +512,7 @@ public class UserController extends Controller {
             String email = json.path("email").asText();
             String password = MD5Hashing(json.path("password").asText());
             String isResearcher = json.path("isResearcher").asText();
+            String mood = json.path("mood").asText("");
             /*
             List<User> users =
                     User.find.query().setMaxRows(1).where().eq("email", email).eq("is_active",
@@ -531,6 +532,10 @@ public class UserController extends Controller {
             String result = new String();
 
             if (user.getPassword().equals(password)) {
+                // Update mood if provided
+                if (mood != null && !mood.isEmpty()) {
+                    user.setMood(mood);
+                }
                 user.save();
                 JsonNode jsonNode = Json.toJson(user);
                 result = jsonNode.toString();

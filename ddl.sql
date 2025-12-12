@@ -225,6 +225,8 @@ create table user
     is_active                varchar(255)         null,
     project_zone_id          bigint               null,
     unread_mention           tinyint(1) default 0 not null,
+    mood                     varchar(25) not null default 'neutral',
+    token                    varchar(255)         null,
     constraint fk_user_project_zone_id
         foreign key (project_zone_id) references project (id)
 );
@@ -904,4 +906,23 @@ create index ix_user_participation_project_project
 
 create index ix_user_participation_project_user
     on user_participation_project (user_id);
+
+-- Add mood column to user table (Phase 1)
+ALTER TABLE user ADD COLUMN IF NOT EXISTS mood VARCHAR(25) NOT NULL DEFAULT 'neutral';
+
+-- Create user_message table (Phase 3)
+create table if not exists user_message
+(
+    id          bigint auto_increment primary key,
+    author_id   bigint       not null,
+    content     text         not null,
+    create_time varchar(255) null,
+    update_time varchar(255) null,
+    is_active   varchar(10)  default 'True',
+    constraint fk_user_message_author_id
+        foreign key (author_id) references user (id)
+);
+
+create index ix_user_message_author_id
+    on user_message (author_id);
 

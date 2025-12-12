@@ -98,6 +98,28 @@ public class UserMessageController extends Controller {
         return redirect(routes.UserMessageController.listPage(1));
     }
 
+    public Result myMessagesPage() {
+        checkLoginStatus();
+        try {
+            Long authorId = Long.parseLong(session("id"));
+            JsonNode response = userMessageService.getMessageList(1, 100);
+            List<UserMessage> messages = new ArrayList<>();
+            if (response != null && response.has("items")) {
+                for (JsonNode node : response.get("items")) {
+                    UserMessage msg = UserMessage.deserialize(node);
+                    // Filter to show only current user's messages
+                    if (msg.getAuthorId() != null && msg.getAuthorId().equals(authorId)) {
+                        messages.add(msg);
+                    }
+                }
+            }
+            return ok(userMessageList.render(messages, 1, messages.size()));
+        } catch (Exception e) {
+            Logger.error("Error in myMessagesPage: " + e.getMessage());
+            return internalServerError("Error fetching your messages");
+        }
+    }
+
     public Result searchPage() {
         checkLoginStatus();
         return ok(userMessageSearch.render(new ArrayList<>()));

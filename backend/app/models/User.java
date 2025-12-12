@@ -37,7 +37,7 @@ public class User extends Model {
 
 	private String firstName;
 	private String lastName;
-	private String middleName;
+	private String middleInitial;
 	private String organization;
 	private String email;
 	private String mailingAddress;
@@ -182,14 +182,14 @@ public class User extends Model {
 	}
 
 	public User(String userName, String password, String firstName,
-				String lastName, String middleName, String organization,
+				String lastName, String middleInitial, String organization,
 				String email, String mailingAddress, String phoneNumber, String level) {
 		super();
 		this.userName = userName;
 		this.password = password;
 		this.firstName = firstName;
 		this.lastName = lastName;
-		this.middleName = middleName;
+		this.middleInitial = middleInitial;
 		this.organization = organization;
 		this.email = email;
 		this.mailingAddress = mailingAddress;
@@ -262,12 +262,12 @@ public class User extends Model {
 	public void setMood(String mood) {
 		this.mood = mood;
 	}
-	public String getMiddleName() {
-		return this.middleName;
+	public String getMiddleInitial() {
+		return this.middleInitial;
 	}
 
-	public void setMiddleName(String middleName) {
-		this.middleName = middleName;
+	public void setMiddleInitial(String middleInitial) {
+		this.middleInitial = middleInitial;
 	}
 	public String getHomepage() {
 		return homepage;
@@ -333,7 +333,7 @@ public class User extends Model {
 	public void deserializeFromJson(JsonNode json) throws Exception {
 		if (json.path("userName") != null) this.setUserName(json.path("userName").asText());
 		if (json.path("firstName") != null) this.setFirstName(json.path("firstName").asText());
-		if (json.path("middleName") != null) this.setMiddleName(json.path("middleName").asText());
+		if (json.path("middleInitial") != null) this.setMiddleInitial(json.path("middleInitial").asText());
 		if (json.path("lastName") != null) this.setLastName(json.path("lastName").asText());
 		if (json.path("organization") != null) this.updateOrganization(json.path("organization").asText(), json.path("hiddenOrganization").asText());
 		if (json.path("email") != null) this.setEmail(json.path("email").asText());

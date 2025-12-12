@@ -73,6 +73,7 @@ public class User {
 
     private String createdTime;
     private String isActive;
+    private String mood;
 
     private Project projectZone;
 
